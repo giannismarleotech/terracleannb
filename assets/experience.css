@@ -42,3 +42,66 @@ body.project-is-open{overflow:hidden}
 @keyframes intro-brand-in{0%{opacity:0;transform:translateY(12px)}25%,60%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 @keyframes intro-away{0%,55%{clip-path:inset(0);visibility:visible}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none}}
+
+.container{max-width:1240px}
+section{padding:clamp(60px,7vw,106px) 0}
+.hero .container{gap:60px;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(2.45rem,4.5vw,4.15rem);line-height:1.08;letter-spacing:-.045em}
+.hero h1 .hl{color:#a9e7ff}
+.hero p.lead{font-size:1.12rem;line-height:1.8;max-width:33rem}
+.hero .visual{transform:none;border:1px solid #ffffff22;box-shadow:0 24px 60px #071b4140}
+.hero::after{opacity:.6}
+h2.sec{font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.035em}
+.btn{transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #12306926}
+.btn:active{transform:translateY(0) scale(.98)}
+.card{box-shadow:none;border-color:#dce8f2;border-radius:18px;transition:transform .4s,box-shadow .4s,border-color .4s}
+.card:hover{border-color:#8abde5;box-shadow:0 18px 36px #1230690c}
+.card .ic{border-radius:50%;transition:transform .4s}
+.card:hover .ic{transform:translateY(-3px) rotate(-5deg)}
+nav.main .btn{padding:12px 22px}
+.work-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:30px}
+.work-heading h2{margin:0;font-size:clamp(2.5rem,4.6vw,4rem);line-height:1.08}
+.work-heading>p{max-width:350px;color:var(--muted);line-height:1.8}
+.project-filters{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0}
+.project-filters button{font:inherit;cursor:pointer;border:1px solid #cddde9;border-radius:50px;padding:10px 20px;color:var(--navy);background:transparent;font-weight:600;font-size:.9rem;transition:background .25s,color .25s}
+.project-filters button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.project-card[hidden],.gallery-slide[hidden],.gallery-thumbs[hidden],.gallery-controls[hidden]{display:none!important}
+.project-grid{gap:38px 26px}
+.project-card{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #dfebf3;box-shadow:0 5px 20px #16337e04;transition:transform .45s,box-shadow .45s}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px #16337e13}
+.project-image{border-radius:0}
+.project-image img{aspect-ratio:1.4;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.project-card-caption{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px}
+.project-card-caption strong{font-size:1.45rem;letter-spacing:-.025em}
+.project-card-caption .project-meta{font-size:.74rem;letter-spacing:.06em;color:#347ba8;font-weight:700}
+.project-card-caption .project-count{font-size:.8rem;margin-top:8px;color:var(--muted)}
+.featured-project{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
+.featured-project .project-image img{height:480px;aspect-ratio:auto;object-position:center 57%}
+.featured-project .project-card-caption{justify-content:center;padding:clamp(26px,5vw,65px)}
+.featured-project .project-card-caption strong{font-size:clamp(2rem,3.7vw,3.3rem);line-height:1.08}
+.featured-project .featured-description{font-size:1rem;white-space:normal;line-height:1.8;margin-top:18px;color:var(--muted)}
+.project-dialog{width:min(1240px,96vw)}
+.project-detail{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;padding:36px}
+.project-dialog-intro{padding:12px 0}
+.project-dialog-intro .btn{margin-top:25px}
+.project-dialog h2{font-size:clamp(2rem,3.4vw,3.1rem)}
+.project-gallery{min-width:0}
+.gallery-slide{margin:0}
+.gallery-slide img{display:block;width:100%;height:60vh;height:60dvh;object-fit:contain;background:#e9f0f5;border-radius:12px}
+.gallery-slide figcaption{font-size:.82rem;color:var(--muted);padding:12px 0;line-height:1.5}
+.gallery-stage{touch-action:pan-y}
+.gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.gallery-controls button{font:inherit;border:1px solid #cadce9;background:white;color:var(--navy);padding:10px 17px;border-radius:50px;cursor:pointer;min-height:44px}
+.gallery-counter{font-size:.8rem;color:var(--muted)}
+.gallery-thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px}
+.gallery-thumb{padding:0;border:2px solid transparent;border-radius:9px;background:transparent;cursor:pointer;flex:0 0 70px}
+.gallery-thumb img{display:block;width:66px;height:66px;object-fit:cover;border-radius:6px}
+.gallery-thumb[aria-pressed=true]{border-color:var(--blue)}
+.motion-ready{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.motion-ready.is-visible{opacity:1;transform:none}
+.project-card.is-visible:hover{transform:translateY(-5px)}
+footer.site{padding-top:70px}
+@media(max-width:920px){.hero .container{gap:34px;padding-top:45px;padding-bottom:45px}.work-heading{align-items:flex-start;flex-direction:column;gap:20px}.work-heading>p{max-width:500px}.featured-project .project-image img{height:380px}.project-detail{grid-template-columns:1fr;padding:24px;gap:16px}.project-dialog-intro{padding:0}.project-dialog-intro .btn{margin-top:16px}.gallery-slide img{height:55dvh}}
+@media(max-width:560px){.topbar .container>div:first-child{display:none}.topbar{font-size:.73rem}.topbar .container{justify-content:center}.brand{gap:9px}.brand .bt{font-size:1.15rem}.inline-logo svg{height:48px}.brand .bt small{letter-spacing:2px}.container{padding-left:20px;padding-right:20px}.hero .container{padding-top:38px}.hero h1{font-size:2.6rem}.hero p.lead{font-size:1rem;margin-bottom:24px}.hero .cta{gap:10px}.hero .cta .btn{font-size:.86rem;padding:12px 18px;min-height:46px}.hero .badge-row{gap:12px;margin-top:24px}.hero .badge-row .b{font-size:.78rem}.badge-row .b svg{width:23px;height:23px}.project-filters{gap:8px}.project-filters button{font-size:.78rem;padding:10px 13px;min-height:44px}.featured-project{display:block}.featured-project .project-image img{height:340px}.featured-project .project-card-caption{padding:24px}.project-card-caption strong{font-size:1.35rem}.project-detail{padding:20px}.project-dialog{max-height:96dvh;width:96vw}.project-dialog-bar{padding:12px 16px}.gallery-slide img{height:52dvh}.wa-float{width:50px;height:50px;bottom:18px;right:16px}.card{padding:26px}.work-heading h2{font-size:2.6rem}}
+@media(prefers-reduced-motion:reduce){.motion-ready{opacity:1;transform:none}}
