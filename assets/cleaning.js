@@ -106,10 +106,7 @@
       ctx.beginPath();ctx.moveTo(nozzleX+10,nozzleY-10);ctx.lineTo(nozzleX,nozzleY);ctx.stroke();
       ctx.restore();
     }
-    ctx.fillStyle='#c1d7e9';ctx.font='500 13px Arial';ctx.textAlign='left';
-    ctx.fillText('TERRASREINIGING',left,34);
-    ctx.textAlign='right';ctx.fillStyle='#89d7f4';
-    ctx.fillText(done && reset===0?'Een fris resultaat':'Grondig, strook voor strook',W-left,34);
+
   }
   function tick(now) {
     if(previous) elapsed+=Math.min(now-previous,50);
