@@ -105,3 +105,61 @@ footer.site{padding-top:70px}
 @media(max-width:920px){.hero .container{gap:34px;padding-top:45px;padding-bottom:45px}.work-heading{align-items:flex-start;flex-direction:column;gap:20px}.work-heading>p{max-width:500px}.featured-project .project-image img{height:380px}.project-detail{grid-template-columns:1fr;padding:24px;gap:16px}.project-dialog-intro{padding:0}.project-dialog-intro .btn{margin-top:16px}.gallery-slide img{height:55dvh}}
 @media(max-width:560px){.topbar .container>div:first-child{display:none}.topbar{font-size:.73rem}.topbar .container{justify-content:center}.brand{gap:9px}.brand .bt{font-size:1.15rem}.inline-logo svg{height:48px}.brand .bt small{letter-spacing:2px}.container{padding-left:20px;padding-right:20px}.hero .container{padding-top:38px}.hero h1{font-size:2.6rem}.hero p.lead{font-size:1rem;margin-bottom:24px}.hero .cta{gap:10px}.hero .cta .btn{font-size:.86rem;padding:12px 18px;min-height:46px}.hero .badge-row{gap:12px;margin-top:24px}.hero .badge-row .b{font-size:.78rem}.badge-row .b svg{width:23px;height:23px}.project-filters{gap:8px}.project-filters button{font-size:.78rem;padding:10px 13px;min-height:44px}.featured-project{display:block}.featured-project .project-image img{height:340px}.featured-project .project-card-caption{padding:24px}.project-card-caption strong{font-size:1.35rem}.project-detail{padding:20px}.project-dialog{max-height:96dvh;width:96vw}.project-dialog-bar{padding:12px 16px}.gallery-slide img{height:52dvh}.wa-float{width:50px;height:50px;bottom:18px;right:16px}.card{padding:26px}.work-heading h2{font-size:2.6rem}}
 @media(prefers-reduced-motion:reduce){.motion-ready{opacity:1;transform:none}}
+
+/* A water sweep introduces the existing TerraClean identity. */
+.site-intro{background:linear-gradient(150deg,#fff 15%,#e6f5ff);animation:tc-intro-exit 2.15s cubic-bezier(.76,0,.24,1) forwards}
+.intro-brand{animation:tc-logo-enter 2.15s cubic-bezier(.2,.7,.2,1) both}
+.intro-brand svg{animation:tc-logo-turn 2.15s cubic-bezier(.2,.7,.2,1) both;filter:drop-shadow(0 8px 18px #1e7fd825)}
+.intro-brand::after{content:"";position:absolute;inset:-40px -28px;border:1px solid #2ca6e840;border-radius:50%;animation:tc-ring 1.8s .15s ease-out both;pointer-events:none}
+.intro-water{width:180vmax;height:180vmax;top:66%;background:linear-gradient(140deg,#2ca6e8aa,#1e7fd84a 35%,#e5f7ff);border-radius:44%;box-shadow:0 -16px 0 #2ca6e812,0 -35px 0 #2ca6e808;animation:tc-water-rise 2.15s cubic-bezier(.4,0,.2,1) both}
+.site-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 49%,transparent 62%);transform:translateX(-120%);animation:tc-intro-glint 1.15s .4s ease both;pointer-events:none}
+@keyframes tc-water-rise{0%{transform:translate(-50%,18%) rotate(-12deg)}65%{transform:translate(-50%,-6%) rotate(5deg)}100%{transform:translate(-50%,-30%) rotate(18deg)}}
+@keyframes tc-logo-enter{0%{opacity:0;transform:translateY(25px) scale(.92)}30%,67%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-28px) scale(1.03)}}
+@keyframes tc-logo-turn{0%{transform:rotate(-25deg) scale(.8)}40%,100%{transform:none}}
+@keyframes tc-ring{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes tc-intro-glint{to{transform:translateX(120%)}}
+@keyframes tc-intro-exit{0%,70%{clip-path:inset(0 0 0 0);visibility:visible}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@media(prefers-reduced-motion:no-preference){
+ .hero h1{animation:tc-hero-enter .85s 1.55s both}
+ .hero .lead{animation:tc-hero-enter .85s 1.7s both}
+ .hero .cta{animation:tc-hero-enter .85s 1.82s both}
+ .hero .badge-row{animation:tc-hero-enter .85s 1.94s both}
+ .hero .visual{animation:tc-hero-enter 1s 1.75s both}
+ .hero::after{animation:tc-halo 9s ease-in-out infinite alternate}
+ .hero::before{animation:tc-halo 11s ease-in-out infinite alternate-reverse}
+ .gallery-slide:not([hidden]) img{animation:tc-photo-enter .45s cubic-bezier(.2,.7,.2,1) both}
+ .project-dialog[open]{animation:tc-dialog-enter .4s cubic-bezier(.2,.7,.2,1) both}
+ nav.main.open a{animation:tc-menu-enter .35s ease both}
+ nav.main.open a:nth-child(2){animation-delay:.035s}
+ nav.main.open a:nth-child(3){animation-delay:.07s}
+ nav.main.open a:nth-child(4){animation-delay:.105s}
+ nav.main.open a:nth-child(5){animation-delay:.14s}
+}
+@keyframes tc-hero-enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes tc-halo{from{transform:translate(0,0) scale(1)}to{transform:translate(-24px,22px) scale(1.12)}}
+@keyframes tc-photo-enter{from{opacity:.55;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@keyframes tc-dialog-enter{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tc-menu-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+.tc-reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--tc-delay,0ms),transform .8s cubic-bezier(.16,1,.3,1) var(--tc-delay,0ms)}
+.tc-reveal.tc-seen{opacity:1;transform:none}
+.tc-reveal.tc-seen:hover{transition-delay:0ms}
+.project-image::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff45 45%,transparent 65%);transform:translateX(-130%);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.project-card.tc-seen .project-image::after{animation:tc-photo-glint 1.2s .22s both}}
+@keyframes tc-photo-glint{to{transform:translateX(130%)}}
+.btn,.project-card,.card,.step,.gallery-thumb,.project-filters button,.nav-toggle{position:relative}
+.btn,.project-card,.gallery-thumb,.project-filters button,.nav-toggle{overflow:hidden;isolation:isolate}
+.tc-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:5;width:80px;height:80px;margin:-40px;background:radial-gradient(circle,transparent 22%,#52b9ec55 45%,#fff6 49%,transparent 54%);animation:tc-ripple .65s ease-out forwards}
+@keyframes tc-ripple{from{opacity:.9;transform:scale(.15)}to{opacity:0;transform:scale(6)}}
+.card:active,.project-card:active{transform:translateY(1px) scale(.99)}
+.step .num,.step .n{transition:transform .35s,box-shadow .35s}
+.step:hover .num,.step:hover .n{transform:translateY(-5px);box-shadow:0 10px 24px #1e7fd830}
+.faq details{transition:background .3s,box-shadow .3s}
+.faq details[open]{background:#f2faff;box-shadow:0 12px 30px #16337e0b}
+.faq details[open] p{animation:tc-menu-enter .35s ease both}
+.quote input,.quote textarea,.quote select{transition:border-color .25s,box-shadow .25s,background .25s}
+.quote input:focus,.quote textarea:focus,.quote select:focus{border-color:#2ca6e8;box-shadow:0 0 0 4px #2ca6e817;background:white;outline:none}
+footer.site{position:relative;overflow:hidden}
+footer.site::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#61c9f3,transparent);transform:scaleX(0);transition:transform 1.2s}
+footer.site.tc-footer-seen::before{transform:scaleX(1)}
+.hero.tc-offscreen::before,.hero.tc-offscreen::after,.hero.tc-offscreen .wash-dirt,.hero.tc-offscreen .wash-lance{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.site-intro{display:none}.tc-reveal{opacity:1;transform:none}.tc-ripple{display:none}.hero h1,.hero .lead,.hero .cta,.hero .badge-row,.hero .visual{opacity:1;transform:none}}
