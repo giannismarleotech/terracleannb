@@ -237,3 +237,43 @@ form.quote input::placeholder,form.quote textarea::placeholder{color:#596a80;opa
  .project-dialog-bar>span{font-size:.8rem}
  .cleaning-tabs button{font-size:.85rem;padding:9px 13px}
 }
+
+/* Stable dropdown transitions, including the closing state. */
+.menu-backdrop{display:none}
+.menu-icon{position:relative;width:24px;height:20px;display:block}
+.menu-icon i{position:absolute;left:0;width:24px;height:2px;background:currentColor;border-radius:4px;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .2s;transform-origin:center}
+.menu-icon i:nth-child(1){top:2px}.menu-icon i:nth-child(2){top:9px}.menu-icon i:nth-child(3){top:16px}
+.nav-toggle[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded=true] i:nth-child(2){opacity:0;transform:scaleX(.4)}
+.nav-toggle[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+:focus-visible{outline:3px solid #1762a9;outline-offset:4px}
+.hero :focus-visible,.cta-band :focus-visible,footer.site :focus-visible{outline-color:#a9e7ff}
+.cta-band::after,.hero::after,.hero::before{pointer-events:none}
+body.legal-is-open{overflow:hidden}
+dialog.modal-bg{margin:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;background:transparent;color:inherit}
+dialog.modal-bg[open]{display:flex}
+dialog.modal-bg::backdrop{background:rgba(10,20,45,.65)}
+.modal-bg .modal{overscroll-behavior:contain}
+.modal .close{min-width:44px;min-height:44px;z-index:1}
+@media(max-width:920px){
+ body.menu-is-open{overflow:hidden}
+ nav.main,nav.main.open{display:flex;max-height:calc(100dvh - var(--menu-top,80px) - 12px);padding:16px 20px 20px;gap:4px;border-radius:0 0 22px 22px;opacity:0;visibility:hidden;transform:translateY(-12px);pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s linear .35s}
+ nav.main.open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition-delay:0s}
+ nav.main a,nav.main.open a{animation:none!important;min-height:48px;border-radius:10px;transition:background .2s,color .2s}
+ nav.main a.active:not(.btn){background:#eaf3fb;border-bottom-color:transparent}
+ .menu-backdrop{display:block;position:fixed;inset:var(--menu-top,80px) 0 0;background:#0e22584d;z-index:89;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;touch-action:none}
+ .menu-backdrop.open{opacity:1;visibility:visible;transition-delay:0s}
+ body.menu-is-open .wa-float{opacity:0;pointer-events:none}
+}
+@media(max-width:560px){
+ .modal-bg{padding:10px}.modal{padding:24px 20px;max-height:calc(100dvh - 20px)}
+ .modal h1{font-size:1.55rem;padding-right:44px}
+ form.quote{padding:24px 20px}
+ .info-list .row>div:last-child{min-width:0}
+ footer.site .cols{padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){nav.main,.menu-backdrop,.menu-icon i{transition:none!important}}
+/* Keep the page in place when a dialog or the menu locks scrolling. */
+html{scrollbar-gutter:stable}
+.project-dialog,.modal-bg .modal{overscroll-behavior:contain}
+@media(hover:none){.card:hover,.btn:hover,.project-card:hover{transform:none}}
