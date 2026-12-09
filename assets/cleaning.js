@@ -17,21 +17,21 @@
   }
   function surface(target, stained) {
     const c = target.getContext('2d');
-    c.fillStyle = stained ? '#3d493e' : '#697f91';
+    c.fillStyle = stained ? '#3d493e' : '#6e7775';
     c.fillRect(left,top,width,328);
     for (let row=0; row<4; row++) {
       for (let col=0; col<6; col++) {
         const x=left+col*108.5+3, y=top+row*rowHeight+3;
         const g=c.createLinearGradient(x,y,x+90,y+76);
-        g.addColorStop(0,stained?'#667059':'#cbd7df');
-        g.addColorStop(1,stained?'#4c5848':'#a3b7c7');
+        g.addColorStop(0,stained?'#667059':'#dddcd3');
+        g.addColorStop(1,stained?'#4c5848':'#b3b7b2');
         c.fillStyle=g;
-        c.beginPath();c.roundRect(x,y,102.5,76,3);c.fill();
+        c.beginPath();c.roundRect(x,y,102.5,76,1.5);c.fill();
         c.strokeStyle=stained?'#7b836230':'#ffffff65';c.lineWidth=1;c.stroke();
-        for (let n=0;n<100;n++) {
+        for (let n=0;n<230;n++) {
           const px=x+random()*101,py=y+random()*75;
-          c.fillStyle=stained?(n%2?'#9aa36b45':'#273b3040'):'#5b708516';
-          c.beginPath();c.arc(px,py,stained?1+random()*3.4:random()*.8,0,Math.PI*2);c.fill();
+          c.fillStyle=stained?(n%2?'#8c99653b':'#273b3028'):'#66726b22';
+          c.beginPath();c.arc(px,py,stained?.5+random()*2.5:.3+random()*.9,0,Math.PI*2);c.fill();
         }
       }
     }
@@ -42,9 +42,9 @@
   function render(time) {
     ctx.clearRect(0,0,W,H);
     const background=ctx.createLinearGradient(0,0,W,H);
-    background.addColorStop(0,'#1c3959');background.addColorStop(1,'#0c2142');
+    background.addColorStop(0,'#213e57');background.addColorStop(1,'#0d2441');
     ctx.fillStyle=background;ctx.fillRect(0,0,W,H);
-    ctx.drawImage(clean,0,0);
+    ctx.save();ctx.shadowColor='#06172c88';ctx.shadowBlur=18;ctx.shadowOffsetY=10;ctx.drawImage(clean,0,0);ctx.restore();
     const t=time%cycle;
     const cleaningTime=Math.max(0,Math.min(t-600,pass*4));
     const row=Math.min(3,Math.floor(cleaningTime/pass));
@@ -133,3 +133,4 @@
   reduced.addEventListener('change',update);
   render(0);
 })();
+

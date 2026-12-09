@@ -202,3 +202,11 @@ footer.site.tc-footer-seen::before{transform:scaleX(1)}
 @keyframes glass-brand-in{0%{opacity:0;transform:scale(.97)}20%,82%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.025)}}
 @media(prefers-reduced-motion:no-preference){.hero h1{animation-delay:2.2s}.hero .lead{animation-delay:2.32s}.hero .cta{animation-delay:2.44s}.hero .badge-row{animation-delay:2.56s}.hero .visual{animation-delay:2.3s}}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none}}
+
+/* The introductory wipe follows the rubber edge exactly. */
+.intro-glass{background:linear-gradient(115deg,#c2eaff33,#87bbe750 45%,#bedcf433);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.intro-glass::before{background-size:49px 73px;opacity:.34}
+.intro-squeegee{box-shadow:-3px 0 7px #b7eeff70,5px 0 12px #00112a70;width:8px}
+.intro-brand svg{box-shadow:0 6px 30px #071a4455,0 0 44px #2ca6e82b}
+@media(prefers-reduced-motion:no-preference){.wash-stage:not([hidden]){animation:drawn-scene-enter .45s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes drawn-scene-enter{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:none}}

@@ -13,9 +13,27 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const photo = new Image();
-  photo.src = 'assets/coffee-facade.webp';
   const W=960,H=720;
+  const scene=document.createElement('canvas');
+  scene.width=W;scene.height=H;
+  const sc=scene.getContext('2d');
+  const sky=sc.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#83adc3');sky.addColorStop(.55,'#c7dee5');sky.addColorStop(1,'#e5e9e3');
+  sc.fillStyle=sky;sc.fillRect(0,0,W,H);
+  // A drawn, softly diffused landscape behind the glass.
+  sc.save();sc.filter='blur(12px)';
+  sc.fillStyle='#eff8f8';sc.beginPath();sc.ellipse(250,160,210,35,-.15,0,Math.PI*2);sc.fill();
+  sc.fillStyle='#c2d0cb';sc.beginPath();sc.moveTo(0,460);sc.quadraticCurveTo(240,360,450,460);sc.quadraticCurveTo(700,360,960,430);sc.lineTo(960,720);sc.lineTo(0,720);sc.fill();
+  sc.fillStyle='#819e98';sc.beginPath();sc.ellipse(100,480,100,170,-.2,0,Math.PI*2);sc.fill();
+  sc.fillStyle='#a1b9ad';sc.beginPath();sc.ellipse(830,495,150,180,.15,0,Math.PI*2);sc.fill();
+  sc.fillStyle='#d2d7d0';sc.fillRect(340,450,270,240);
+  sc.fillStyle='#9eb3b9';sc.fillRect(390,480,65,120);sc.fillRect(495,480,65,120);
+  sc.restore();
+  const blue=sc.createLinearGradient(0,0,W,H);
+  blue.addColorStop(0,'#1e7fd82a');blue.addColorStop(1,'#16337e0a');
+  sc.fillStyle=blue;sc.fillRect(0,0,W,H);
+  sc.fillStyle='#ffffff35';sc.beginPath();sc.moveTo(0,0);sc.lineTo(260,0);sc.lineTo(760,720);sc.lineTo(530,720);sc.closePath();sc.fill();
+  sc.fillStyle='#ffffff12';sc.beginPath();sc.moveTo(370,0);sc.lineTo(430,0);sc.lineTo(930,720);sc.lineTo(870,720);sc.closePath();sc.fill();
   const foam=document.createElement('canvas');
   foam.width=W;foam.height=H;
   const f=foam.getContext('2d');
@@ -39,13 +57,17 @@
   let elapsed=0,previous=0,frame=0,visible=false;
   function render(time){
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#184376';ctx.fillRect(0,0,W,H);
-    if(photo.complete && photo.naturalWidth){
-      // Crop the supplied facade photograph without stretching.
-      const scale=Math.max(W/photo.naturalWidth,H/photo.naturalHeight);
-      const dw=photo.naturalWidth*scale,dh=photo.naturalHeight*scale;
-      ctx.drawImage(photo,(W-dw)/2,(H-dh)*.64,dw,dh);
-    }
+    const wall=ctx.createLinearGradient(0,0,W,H);
+    wall.addColorStop(0,'#edf2f4');wall.addColorStop(1,'#b3c4d2');
+    ctx.fillStyle=wall;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.shadowColor='#081f4240';ctx.shadowBlur=26;ctx.shadowOffsetY=12;
+    ctx.fillStyle='#748899';ctx.beginPath();ctx.roundRect(35,25,890,655,9);ctx.fill();ctx.restore();
+    const framePaint=ctx.createLinearGradient(35,0,925,0);
+    framePaint.addColorStop(0,'#f9fcff');framePaint.addColorStop(.04,'#afc3cf');framePaint.addColorStop(.08,'#f8fcff');framePaint.addColorStop(.92,'#e3edf3');framePaint.addColorStop(1,'#91a7b9');
+    ctx.fillStyle=framePaint;ctx.beginPath();ctx.roundRect(40,28,880,640,6);ctx.fill();
+    ctx.fillStyle='#4b6376';ctx.fillRect(60,48,840,600);
+    ctx.save();ctx.beginPath();ctx.rect(66,54,828,588);ctx.clip();
+    ctx.drawImage(scene,0,0);
     const t=time%9200;
     const raw=Math.max(0,Math.min(1,(t-600)/4900));
     const progress=raw*raw*(3-2*raw);
@@ -70,11 +92,11 @@
         ctx.beginPath();ctx.ellipse(x+8+Math.sin(i*9)*8,(i*39+life*70)%H,1.4,3+life*7,0,0,Math.PI*2);ctx.fill();
       }
       ctx.shadowColor='#081b3980';ctx.shadowBlur=15;ctx.shadowOffsetX=8;
-      ctx.fillStyle='#0c1925';ctx.fillRect(x-5,-12,8,H+24);
+      ctx.fillStyle='#0c1925';ctx.fillRect(x-5,54,8,588);
       ctx.shadowBlur=0;ctx.shadowOffsetX=0;
       const steel=ctx.createLinearGradient(x,0,x+18,0);
       steel.addColorStop(0,'#536979');steel.addColorStop(.25,'#eff7fc');steel.addColorStop(.48,'#9bafbd');steel.addColorStop(.8,'#e1ebf2');steel.addColorStop(1,'#526776');
-      ctx.fillStyle=steel;ctx.fillRect(x+3,-12,14,H+24);
+      ctx.fillStyle=steel;ctx.fillRect(x+3,54,14,588);
       ctx.save();ctx.translate(x+12,H*.57);ctx.rotate(-.30);
       ctx.shadowColor='#00142980';ctx.shadowBlur=16;ctx.shadowOffsetY=9;
       ctx.fillStyle='#b9ccdb';ctx.beginPath();ctx.roundRect(-6,-18,65,36,7);ctx.fill();
@@ -85,8 +107,11 @@
       for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(70+i*14,-15);ctx.lineTo(70+i*14,15);ctx.stroke();}
       ctx.restore();ctx.restore();
     }
-    // A restrained frame keeps the photographic scene legible.
-    ctx.strokeStyle='#d5efff40';ctx.lineWidth=2;ctx.strokeRect(1,1,W-2,H-2);
+    ctx.restore();
+    ctx.strokeStyle='#ffffffb0';ctx.lineWidth=2;ctx.strokeRect(66,54,828,588);
+    const sill=ctx.createLinearGradient(0,650,0,690);
+    sill.addColorStop(0,'#f4f9fc');sill.addColorStop(.3,'#d9e5ed');sill.addColorStop(1,'#a4b8c8');
+    ctx.fillStyle=sill;ctx.beginPath();ctx.moveTo(35,660);ctx.lineTo(925,660);ctx.lineTo(945,690);ctx.lineTo(15,690);ctx.closePath();ctx.fill();
   }
   function tick(now){if(previous)elapsed+=Math.min(now-previous,50);previous=now;render(elapsed);frame=requestAnimationFrame(tick);}
   function update(){cancelAnimationFrame(frame);frame=0;previous=0;if(reduced.matches){render(6000);return;}if(visible&&!document.hidden)frame=requestAnimationFrame(tick);}
@@ -97,8 +122,9 @@
     ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);render(elapsed);
   }).observe(canvas);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();},{threshold:.05}).observe(canvas);
-  photo.onload=()=>render(elapsed);
+
   document.addEventListener('visibilitychange',update);
   reduced.addEventListener('change',update);
   render(0);
 })();
+
