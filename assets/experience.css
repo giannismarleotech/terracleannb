@@ -163,3 +163,21 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:0;height:3px
 footer.site.tc-footer-seen::before{transform:scaleX(1)}
 .hero.tc-offscreen::before,.hero.tc-offscreen::after,.hero.tc-offscreen .wash-dirt,.hero.tc-offscreen .wash-lance{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none}.tc-reveal{opacity:1;transform:none}.tc-ripple{display:none}.hero h1,.hero .lead,.hero .cta,.hero .badge-row,.hero .visual{opacity:1;transform:none}}
+
+.wash-panel{padding:10px 10px 16px;background:linear-gradient(145deg,#102b6a,#0b2052);border:1px solid #ffffff25}
+.wash-stage{background:#12294b;aspect-ratio:695/440;border-radius:12px}
+#cleaning-canvas{display:block;width:100%;height:100%}
+.wash-caption{padding:15px 12px 0;font-weight:500;line-height:1.55;letter-spacing:0;font-size:.84rem}
+.site-intro{background:radial-gradient(ellipse at 70% 65%,#205fac 0%,#16337e 42%,#0e2258 90%);animation:tc-brand-reveal 2.2s cubic-bezier(.76,0,.24,1) forwards}
+.intro-brand{color:white;gap:18px;animation:tc-brand-arrive 2.2s cubic-bezier(.2,.7,.2,1) both;text-shadow:0 6px 25px #06183d40}
+.intro-brand .intro-clean{color:#52c2f3}
+.intro-brand svg{width:78px;height:78px;background:white;border-radius:50%;padding:5px;box-shadow:0 0 42px #2ca6e845;filter:none;animation:tc-brand-mark 2.2s cubic-bezier(.2,.7,.2,1) both}
+.intro-brand::after{display:none}
+.intro-water{top:77%;background:linear-gradient(140deg,#2ca6e8,#1e7fd8 45%,#16337e);box-shadow:0 -1px 0 #72d6ff80,0 -18px 0 #2ca6e81a,0 -36px 0 #2ca6e80b;animation:tc-brand-wave 2.2s cubic-bezier(.4,0,.2,1) both}
+.site-intro::after{background:linear-gradient(115deg,transparent 43%,#8ce2ff22 49%,transparent 55%);animation:tc-intro-glint 1.4s .2s ease both}
+@keyframes tc-brand-mark{0%{opacity:0;transform:scale(.75) rotate(-12deg)}35%,100%{opacity:1;transform:none}}
+@keyframes tc-brand-arrive{0%{opacity:0;transform:translateY(18px)}28%,66%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes tc-brand-wave{0%{transform:translate(-50%,10%) rotate(-12deg)}65%{transform:translate(-50%,-12%) rotate(2deg)}100%{transform:translate(-50%,-28%) rotate(14deg)}}
+@keyframes tc-brand-reveal{0%,68%{clip-path:inset(0);visibility:visible}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@media(max-width:560px){.intro-brand{gap:12px;font-size:1.55rem}.intro-brand svg{width:66px;height:66px}}
+@media(prefers-reduced-motion:reduce){.site-intro{display:none}}
