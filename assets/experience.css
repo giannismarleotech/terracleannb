@@ -181,3 +181,24 @@ footer.site.tc-footer-seen::before{transform:scaleX(1)}
 @keyframes tc-brand-reveal{0%,68%{clip-path:inset(0);visibility:visible}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
 @media(max-width:560px){.intro-brand{gap:12px;font-size:1.55rem}.intro-brand svg{width:66px;height:66px}}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none}}
+
+.cleaning-tabs{display:flex;gap:8px;padding:4px 4px 12px}
+.cleaning-tabs button{font:inherit;font-weight:600;font-size:.8rem;border:1px solid #ffffff25;background:transparent;color:#bdddf0;border-radius:50px;padding:9px 16px;cursor:pointer;min-height:44px;transition:background .3s,color .3s}
+.cleaning-tabs button[aria-pressed=true]{color:#102b6a;background:#e8f7ff;border-color:#e8f7ff}
+.wash-stage[data-cleaning-pane=glass]{aspect-ratio:4/3}
+.wash-stage[hidden]{display:none}
+#glass-canvas{display:block;width:100%;height:100%}
+.site-intro{background:radial-gradient(ellipse at 75% 30%,#246fb0,#16337e 55%,#0e2258);animation:glass-intro-out 2.8s ease-in-out forwards}
+.intro-brand{animation:glass-brand-in 2.8s ease both;z-index:1}
+.intro-brand svg{animation:none}
+.intro-water,.site-intro::after{display:none}
+.intro-glass{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,#c2eaff44,#87bbe766 45%,#bedcf433);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:glass-intro-wipe 2.8s cubic-bezier(.45,0,.2,1) forwards}
+.intro-glass::before{content:"";position:absolute;inset:0;background-image:radial-gradient(ellipse at center,#ffffff52 0 2%,transparent 3%);background-size:39px 63px;opacity:.5}
+.intro-squeegee{position:absolute;top:-10%;bottom:-10%;width:7px;left:-15%;z-index:3;background:linear-gradient(90deg,#06182a,#dceaf5 30%,#698497 60%,#071725);box-shadow:-5px 0 15px #8cd8ff70,6px 0 10px #00112a70;animation:glass-intro-tool 2.8s cubic-bezier(.45,0,.2,1) forwards;pointer-events:none}
+.intro-squeegee span{position:absolute;top:44%;left:0;width:95px;height:20px;transform-origin:left center;transform:rotate(-25deg);background:linear-gradient(#c0d8e9,#254565 35%,#122c4e 70%,#1e7fd8);border-radius:0 10px 10px 0;box-shadow:3px 6px 12px #06182a50}
+@keyframes glass-intro-wipe{0%,14%{clip-path:inset(0)}78%,100%{clip-path:inset(0 0 0 100%)}}
+@keyframes glass-intro-tool{0%,14%{left:0;opacity:0}15%{opacity:1}78%{left:100%;opacity:1}79%,100%{left:100%;opacity:0}}
+@keyframes glass-intro-out{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes glass-brand-in{0%{opacity:0;transform:scale(.97)}20%,82%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.025)}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation-delay:2.2s}.hero .lead{animation-delay:2.32s}.hero .cta{animation-delay:2.44s}.hero .badge-row{animation-delay:2.56s}.hero .visual{animation-delay:2.3s}}
+@media(prefers-reduced-motion:reduce){.site-intro{display:none}}
